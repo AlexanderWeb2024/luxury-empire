@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Empire - Elegancia y Exclusividad</title>
+    <meta name="description" content="Descubra productos de lujo exclusivos, relojes, joyas y accesorios premium. Calidad excepcional para clientes exigentes.">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luxuryempire.com/">
+    <meta property="og:title" content="Luxury Empire - Elegancia y Exclusividad">
+    <meta property="og:description" content="Descubra productos de lujo exclusivos, relojes, joyas y accesorios premium.">
+    <meta property="og:image" content="https://luxuryempire.com/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://luxuryempire.com/">
+    <meta property="twitter:title" content="Luxury Empire - Elegancia y Exclusividad">
+    <meta property="twitter:description" content="Descubra productos de lujo exclusivos, relojes, joyas y accesorios premium.">
+    <meta property="twitter:image" content="https://luxuryempire.com/twitter-image.jpg">
+    
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8941f;
+            --light-gold: #f4e4a6;
+            --dark-bg: #0c0c0c;
+            --darker-bg: #050505;
+            --light-text: #e0e0e0;
+            --gray-text: #b0b0b0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--gold);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tipografía */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .gold-accent {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            color: #000000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 0;
+            background: rgba(5, 5, 5, 0.98);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--gold);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Menú hamburguesa para móviles */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--gold);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 2rem;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, #000000 70%);
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--gold), var(--light-gold), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin: 0 auto;
+            max-width: 500px;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            color: #ffffff;
+            font-size: 1rem;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .search-input::placeholder {
+            color: rgba(212, 175, 55, 0.7);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .search-button {
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            margin-top: 0.5rem;
+            padding: 1rem;
+            display: none;
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+        }
+
+        .search-result-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--light-text);
+        }
+
+        .search-result-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: #ffffff;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .no-results {
+            padding: 0.8rem;
+            color: var(--gray-text);
+            text-align: center;
+        }
+
+        /* Secciones */
+        .features {
+            padding: 6rem 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Productos */
+        .products {
+            padding: 6rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .product-content p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            padding: 6rem 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+        }
+
+        .author-info p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Contacto */
+        .contact {
+            padding: 6rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker-bg);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-text);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        /* Botones flotantes */
+        .floating-buttons {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .instagram-btn {
+            background: linear-gradient(45deg, #E4405F, #405DE6);
+            color: white;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .floating-tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .floating-btn:hover .floating-tooltip {
+            opacity: 1;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--darker-bg);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gold);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: #ffffff;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(212, 175, 55, 0.3);
+            border-top: 5px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--darker-bg);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .floating-buttons {
+                right: 1rem;
+                bottom: 1rem;
+            }
+            
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card, .product-card, .testimonial-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <p>Cargando Luxury Empire...</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">EMPIRE</a>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#testimonios">Testimonios</a>
+                    <a href="#contacto">Contacto</a>
+                    
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Buscar productos..." id="searchInput">
+                        <button class="search-button" id="searchButton">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>ELEGANCIA EXTREMA</h1>
+            <p>Donde el <span class="gold-accent">lujo</span> se encuentra con la <span class="gold-accent">innovación</span>. Experimente el nivel más alto de excelencia y sofisticación en cada detalle.</p>
+            <a href="#productos" class="btn btn-primary">Descubrir Colección</a>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="features section-padding" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios Exclusivos</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Calidad Premium</h3>
+                    <p>Materiales y acabados de la más alta calidad, seleccionados meticulosamente para la élite.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👑</div>
+                    <h3>Servicio Exclusivo</h3>
+                    <p>Atención personalizada y discreta para clientes que exigen solamente lo mejor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Innovación Constante</h3>
+                    <p>Tecnología de vanguardia combinada con diseño atemporal para resultados extraordinarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products section-padding" id="productos">
+        <div class="container">
+            <h2 class="section-title">Productos Exclusivos</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials section-padding" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "La calidad y atención son excepcionales. Cada producto supera mis expectativas. Definitivamente mi marca de lujo preferida."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Ana Martínez</h4>
+                            <p>Empresaria</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "El nivel de detalle en cada pieza es impresionante. He comprado varios artículos y todos mantienen la misma excelencia."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <h4>Carlos Rodríguez</h4>
+                            <p>Coleccionista</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "El servicio al cliente es excepcional. Me asesoraron perfectamente y el producto llegó antes de lo esperado, impecablemente empaquetado."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SG</div>
+                        <div class="author-info">
+                            <h4>Sophia González</h4>
+                            <p>Influencer de Moda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact section-padding" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctenos</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Avenida del Lujo 123, Ciudad Premium</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@luxuryempire.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lun - Vie: 9:00 - 18:00</p>
+                            <p>Sáb: 10:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envíenos un Mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nombre</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Asunto</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Luxury Empire</h3>
+                    <p>Ofrecemos los productos más exclusivos y de alta calidad para clientes que aprecian el verdadero lujo y la excelencia en cada detalle.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Relojes de Lujo</a></li>
+                        <li><a href="#">Joyas Exclusivas</a></li>
+                        <li><a href="#">Accesorios Premium</a></li>
+                        <li><a href="#">Colecciones Limitadas</a></li>
+                        <li><a href="#">Artículos Personalizados</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Suscríbase para recibir nuestras últimas novedades y ofertas exclusivas.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Su email" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Luxury Empire. Todos los derechos reservados. | <a href="#">Política de Privacidad</a> | <a href="#">Términos y Condiciones</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones Flotantes -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/1234567890?text=Hola,%20estoy%20interesado%20en%20sus%20productos%20de%20lujo" 
+           class="floating-btn whatsapp-btn" 
+           target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="floating-tooltip">Contactar por WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/tuempresa" 
+           class="floating-btn instagram-btn" 
+           target="_blank">
+            <i class="fab fa-instagram"></i>
+            <span class="floating-tooltip">Seguir en Instagram</span>
+        </a>
+    </div>
+
+    <!-- Modal de Producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div id="modalContent">
+                <!-- Contenido del modal se cargará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de productos
+        const productos = [
+            {
+                id: 1,
+                nombre: "Reloj Diamante Royal",
+                precio: "$25,000 USD",
+                categoria: "Relojes",
+                descripcion: "Reloj de edición limitada con diamantes incrustados y mecanismo suizo de alta precisión. Caja de oro blanco 18k.",
+                imagen: "⌚",
+                caracteristicas: ["Diamantes incrustados", "Mecanismo suizo", "Oro blanco 18k", "Resistente al agua", "Edición limitada"]
+            },
+            {
+                id: 2,
+                nombre: "Maletín Ejecutivo Premium",
+                precio: "$8,500 USD",
+                categoria: "Accesorios",
+                descripcion: "Maletín de cuero italiano hecho a mano con detalles en oro 24k. Forro interior de seda natural.",
+                imagen: "💼",
+                caracteristicas: ["Cuero italiano", "Hecho a mano", "Detalles oro 24k", "Forro de seda", "Compartimentos especiales"]
+            },
+            {
+                id: 3,
+                nombre: "Colección Vinos Exclusivos",
+                precio: "$15,000 USD",
+                categoria: "Vinos",
+                descripcion: "Selección exclusiva de vinos raros de bodegas francesas e italianas. Incluye botellas de edición limitada.",
+                imagen: "🍷",
+                caracteristicas: ["Vinos raros", "Bodegas exclusivas", "Edición limitada", "Añadas especiales", "Certificado de autenticidad"]
+            },
+            {
+                id: 4,
+                nombre: "Anillo Diamante Eternity",
+                precio: "$18,000 USD",
+                categoria: "Joyas",
+                descripcion: "Anillo de compromiso con diamante central de 2 quilates, talla princesa, en montura de platino.",
+                imagen: "💍",
+                caracteristicas: ["Diamante 2 quilates", "Talla princesa", "Montura platino", "Certificado GIA", "Garantía vitalicia"]
+            },
+            {
+                id: 5,
+                nombre: "Smartwatch Luxe Edition",
+                precio: "$12,000 USD",
+                categoria: "Tecnología",
+                descripcion: "Reloj inteligente premium con pantalla de zafiro, funciones exclusivas y acabados en oro rosa.",
+                imagen: "📱",
+                caracteristicas: ["Pantalla zafiro", "Oro rosa 18k", "Funciones exclusivas", "Batería extendida", "Asistente personal"]
+            },
+            {
+                id: 6,
+                nombre: "Collar Perlas Naturales",
+                precio: "$9,500 USD",
+                categoria: "Joyas",
+                descripcion: "Collar de perlas naturales del Mar del Sur con cierre de diamantes y detalles en oro blanco.",
+                imagen: "📿",
+                caracteristicas: ["Perlas naturales", "Mar del Sur", "Cierre diamantes", "Oro blanco", "Longitud ajustable"]
+            },
+            {
+                id: 7,
+                nombre: "Bolso Clutch Nocturno",
+                precio: "$6,800 USD",
+                categoria: "Accesorios",
+                descripcion: "Bolso clutch para noche con incrustaciones de cristales Swarovski y base chapada en oro.",
+                imagen: "👛",
+                caracteristicas: ["Cristales Swarovski", "Chapado oro", "Interior de terciopelo", "Cadena extraíble", "Edición limitada"]
+            },
+            {
+                id: 8,
+                nombre: "Gafas de Sol Aviador",
+                precio: "$2,500 USD",
+                categoria: "Accesorios",
+                descripcion: "Gafas de sol estilo aviador con montura de titanio y lentes polarizadas con protección UV400.",
+                imagen: "🕶️",
+                caracteristicas: ["Montura titanio", "Lentes polarizadas", "Protección UV400", "Estuche premium", "Garantía 2 años"]
+            }
+        ];
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar loader inicial
+            document.getElementById('loader').style.display = 'flex';
+            
+            // Simular carga de recursos
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                inicializarAplicacion();
+            }, 1500);
+        });
+
+        function inicializarAplicacion() {
+            // Cargar productos en el grid
+            cargarProductos();
+            
+            // Inicializar funcionalidades
+            inicializarNavbar();
+            inicializarBuscador();
+            inicializarFormularios();
+            inicializarModal();
+            inicializarEfectosScroll();
+        }
+
+        function cargarProductos() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            productos.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.setAttribute('data-categories', producto.categoria.toLowerCase());
+                card.innerHTML = `
+                    <div class="product-image">
+                        ${producto.imagen}
+                    </div>
+                    <div class="product-content">
+                        <h3>${producto.nombre}</h3>
+                        <p>${producto.descripcion}</p>
+                        <div class="price">${producto.precio}</div>
+                        <div class="product-footer">
+                            <button class="btn btn-success" onclick="comprarProducto(${producto.id})">
+                                <i class="fas fa-shopping-cart"></i> Comprar
+                            </button>
+                            <button class="btn btn-secondary" onclick="verDetallesProducto(${producto.id})">
+                                <i class="fas fa-eye"></i> Ver
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function inicializarNavbar() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            // Efecto de scroll en navbar
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Menú hamburguesa
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                });
+            });
+        }
+
+        function inicializarBuscador() {
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const searchResults = document.getElementById('searchResults');
+            
+            // Buscar al escribir
+            searchInput.addEventListener('input', realizarBusqueda);
+            
+            // Buscar al hacer clic
+            searchButton.addEventListener('click', realizarBusqueda);
+            
+            // Buscar con Enter
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    realizarBusqueda();
+                }
+            });
+            
+            // Ocultar resultados al hacer clic fuera
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            function realizarBusqueda() {
+                const termino = searchInput.value.toLowerCase().trim();
+                
+                if (termino === '') {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                const resultados = productos.filter(producto => 
+                    producto.nombre.toLowerCase().includes(termino) ||
+                    producto.descripcion.toLowerCase().includes(termino) ||
+                    producto.categoria.toLowerCase().includes(termino)
+                );
+                
+                mostrarResultadosBusqueda(resultados);
+            }
+            
+            function mostrarResultadosBusqueda(resultados) {
+                searchResults.innerHTML = '';
+                
+                if (resultados.length === 0) {
+                    searchResults.innerHTML = '<div class="no-results">No se encontraron productos</div>';
+                } else {
+                    resultados.forEach(producto => {
+                        const item = document.createElement('div');
+                        item.className = 'search-result-item';
+                        item.innerHTML = `
+                            <strong>${producto.nombre}</strong>
+                            <div style="color: var(--gold); font-size: 0.9rem;">${producto.precio}</div>
+                        `;
+                        item.addEventListener('click', () => {
+                            searchInput.value = producto.nombre;
+                            searchResults.style.display = 'none';
+                            verDetallesProducto(producto.id);
+                        });
+                        searchResults.appendChild(item);
+                    });
+                }
+                
+                searchResults.style.display = 'block';
+            }
+        }
+
+        function inicializarFormularios() {
+            // Formulario de contacto
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simular envío
+                mostrarNotificacion('Mensaje enviado correctamente. Nos pondremos en contacto pronto.', 'success');
+                contactForm.reset();
+            });
+            
+            // Formulario de newsletter
+            const newsletterForm = document.getElementById('newsletterForm');
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simular suscripción
+                mostrarNotificacion('¡Gracias por suscribirse a nuestro newsletter!', 'success');
+                newsletterForm.reset();
+            });
+        }
+
+        function inicializarModal() {
+            const modal = document.getElementById('productModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            // Cerrar modal
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Cerrar al hacer clic fuera
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        function inicializarEfectosScroll() {
+            // Efecto de parallax en hero
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+            
+            // Animación de aparición de elementos al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos para animación
+            document.querySelectorAll('.feature-card, .product-card, .testimonial-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Funciones de productos
+        function comprarProducto(id) {
+            const producto = productos.find(p => p.id === id);
+            if (producto) {
+                // Simular proceso de compra
+                mostrarNotificacion(`¡Excelente elección! Has añadido "${producto.nombre}" al carrito.`, 'success');
+                
+                // En un caso real, aquí se integraría con el carrito de compras
+                // y la pasarela de pago
+            }
+        }
+
+        function verDetallesProducto(id) {
+            const producto = productos.find(p => p.id === id);
+            if (producto) {
+                const modal = document.getElementById('productModal');
+                const modalContent = document.getElementById('modalContent');
+                
+                modalContent.innerHTML = `
+                    <h2>${producto.nombre}</h2>
+                    <div class="product-image" style="font-size: 4rem; margin: 1rem 0;">${producto.imagen}</div>
+                    <div class="price" style="font-size: 2.5rem; margin: 1rem 0;">${producto.precio}</div>
+                    <p>${producto.descripcion}</p>
+                    <h3>Características:</h3>
+                    <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                        ${producto.caracteristicas.map(caract => `<li>${caract}</li>`).join('')}
+                    </ul>
+                    <button class="btn btn-primary" onclick="comprarProducto(${producto.id}); document.getElementById('productModal').style.display='none'" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-shopping-cart"></i> Comprar Ahora
+                    </button>
+                `;
+                
+                modal.style.display = 'flex';
+            }
+        }
+
+        // Utilidades
+        function mostrarNotificacion(mensaje, tipo = 'info') {
+            // Crear elemento de notificación
+            const notificacion = document.createElement('div');
+            notificacion.textContent = mensaje;
+            notificacion.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: ${tipo === 'success' ? 'linear-gradient(45deg, #25D366, #128C7E)' : 'linear-gradient(45deg, var(--gold), var(--dark-gold))'};
+                color: white;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 2000;
+                transform: translateX(150%);
+                transition: transform 0.3s ease;
+            `;
+            
+            document.body.appendChild(notificacion);
+            
+            // Mostrar notificación
+            setTimeout(() => {
+                notificacion.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Ocultar y eliminar después de 3 segundos
+            setTimeout(() => {
+                notificacion.style.transform = 'translateX(150%)';
+                setTimeout(() => {
+                    document.body.removeChild(notificacion);
+                }, 300);
+            }, 3000);
+        }
+
+        // Efecto de escritura para el título del hero
+        function iniciarEfectoEscritura() {
+            const title = document.querySelector('.hero h1');
+            const text = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            setTimeout(typeWriter, 1000);
+        }
+
+        // Iniciar efecto de escritura después de la carga
+        setTimeout(iniciarEfectoEscritura, 1600);
+    </script>
+</body>
+</html>
